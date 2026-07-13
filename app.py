@@ -117,7 +117,7 @@ st.markdown("""
         border-top: 1px solid rgba(191, 149, 63, 0.2) !important;
     }
     </style>
-""", unsafe_with_html=True)
+""", unsafe_allow_html=True)  # Fix applied here
 
 # ==============================================================================
 # 2. MODEL ARTIFACT LOADING
@@ -259,7 +259,7 @@ if tfidf is not None:
                         <div style='margin-top: 15px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.08);'>
                             <p style='margin-bottom:8px; font-weight:600; color:#BF953F; font-size:0.9rem; letter-spacing: 1px;'>RECEIPT ESTIMATION BREAKDOWN:</p>
                     """
-                    st.markdown(html_card, unsafe_with_html=True)
+                    st.markdown(html_card, unsafe_allow_html=True)  # Fix applied here
                     
                     # Columns inside standard markdown layout blocks to avoid component conflicts
                     col_metrics = st.columns(len(member_orders))
@@ -277,4 +277,4 @@ if tfidf is not None:
                         </div>
                     </div>
                     """
-                    st.markdown(footer_html, unsafe_with_html=True)
+                    st.markdown(footer_html, unsafe_allow_html=True)  # Fix applied here
