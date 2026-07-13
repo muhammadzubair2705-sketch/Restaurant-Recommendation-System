@@ -4,9 +4,8 @@ import pandas as pd
 import pickle
 from sklearn.metrics.pairwise import cosine_similarity
 
-# ==============================================================================
-# 1. LUXURY THEMING & PAGE CONFIGURATION
-# ==============================================================================
+
+
 st.set_page_config(
     page_title="Epicurean | Group Intelligence Engine",
     page_icon="👑",
@@ -14,7 +13,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# Custom injection of Premium Dark/Gold Theme (Luxury Aesthetic)
+
 st.markdown("""
     <style>
     /* Global Background and Typography */
@@ -119,9 +118,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# ==============================================================================
-# 2. MODEL ARTIFACT LOADING
-# ==============================================================================
+
 @st.cache_resource
 def load_ml_artifacts():
     try:
@@ -138,9 +135,7 @@ def load_ml_artifacts():
 
 tfidf, tfidf_matrix, df_sample = load_ml_artifacts()
 
-# ==============================================================================
-# 3. HELPER FUNCTIONS
-# ==============================================================================
+
 def get_item_modifier(item_str):
     light_items = ['coffee', 'tea', 'ice cream', 'shake', 'beverage', 'juice', 'mocktail', 'dessert', 'donut', 'cupcake', 'fries', 'soup']
     heavy_items = ['biryani', 'steak', 'platter', 'buffet', 'mutton', 'fish', 'seafood', 'burger', 'pizza', 'pasta']
@@ -152,14 +147,12 @@ def get_item_modifier(item_str):
         return 1.25
     return 1.0
 
-# ==============================================================================
-# 4. USER INTERACTION & INTERFACE
-# ==============================================================================
+
 st.markdown("<h1 class='luxury-title'>E P I C U R E A N</h1>", unsafe_allow_html=True)
 st.markdown("<p class='luxury-subtitle'>Dynamic Group-Order Intelligence Engine</p>", unsafe_allow_html=True)
 
 if tfidf is not None:
-    # Sidebar or Header Setup parameters
+    
     st.markdown("<div class='luxury-card'>", unsafe_allow_html=True)
     st.markdown("<h3 style='font-family:Cinzel; color:#BF953F; margin-top:0;'>I. Global Experience Setup</h3>", unsafe_allow_html=True)
     
@@ -171,13 +164,13 @@ if tfidf is not None:
         
     st.markdown("</div>", unsafe_allow_html=True)
 
-    # Member-by-Member dynamic inputs
+    
     st.markdown("<div class='luxury-card'>", unsafe_allow_html=True)
     st.markdown("<h3 style='font-family:Cinzel; color:#BF953F; margin-top:0;'>II. Individual Curations</h3>", unsafe_allow_html=True)
     
     member_orders = []
+
     
-    # Dynamically handle matrix row grids for up to 4 per line smoothly
     for idx in range(num_members):
         st.markdown(f"<p style='color:#BF953F; font-weight:600; margin-bottom:5px;'>👤 Member {idx+1}</p>", unsafe_allow_html=True)
         c1, c2 = st.columns(2)
@@ -191,7 +184,7 @@ if tfidf is not None:
             
     st.markdown("</div>", unsafe_allow_html=True)
 
-    # Dynamic Budget Tier
+    
     st.markdown("<div class='luxury-card'>", unsafe_allow_html=True)
     st.markdown("<h3 style='font-family:Cinzel; color:#BF953F; margin-top:0;'>III. Financial Limits</h3>", unsafe_allow_html=True)
     col1, col2 = st.columns(2)
@@ -201,24 +194,25 @@ if tfidf is not None:
         max_budget = st.number_input("Maximum Aggregate Bill (Rs.)", min_value=0.0, value=15000.0, step=500.0)
     st.markdown("</div>", unsafe_allow_html=True)
 
-    # Logic execution
+    
     st.markdown("<br>", unsafe_allow_html=True)
     if st.button("ORCHESTRATE RECOMMENDATIONS"):
         with st.spinner("Analyzing gastronomic vectors..."):
+
             
-            # Construct text matching strings
             all_items = " ".join([o['item'] for o in member_orders if o['item']])
             all_styles = " ".join([o['style'] for o in member_orders if o['style']])
             combined_group_profile = f"{global_cuisine} {all_items} {all_styles}"
             
-            # Vector ML Match Engine
-            user_vector = tfidf.transform([combined_group_profile])
+
+                        user_vector = tfidf.transform([combined_group_profile])
             similarity_scores = cosine_similarity(user_vector, tfidf_matrix).flatten()
             
             working_df = df_sample.copy()
             working_df['similarity'] = similarity_scores
             
-            # Form calculations
+
+            
             group_totals = []
             for _, row in working_df.iterrows():
                 total_bill = 0
@@ -228,14 +222,15 @@ if tfidf is not None:
                 
             working_df['calculated_group_bill'] = group_totals
             
-            # Segment filters
+
+            
             filtered_df = working_df[
                 (working_df['calculated_group_bill'] >= min_budget) & 
                 (working_df['calculated_group_bill'] <= max_budget)
             ]
             filtered_df = filtered_df[filtered_df['similarity'] > 0]
+
             
-            # Output Render Setup
             st.markdown("<h2 style='font-family:Cinzel; text-align:center; color:#BF953F; letter-spacing: 2px;'>THE CURATED SELECTIONS</h2>", unsafe_allow_html=True)
             st.markdown("<hr style='width: 30%; margin: 0 auto 30px auto;'>", unsafe_allow_html=True)
             
@@ -246,7 +241,8 @@ if tfidf is not None:
                 final_results = recommendations[['name', 'cuisines', 'type', 'rate', 'cost_per_person', 'calculated_group_bill']].drop_duplicates(subset=['name']).head(4)
                 
                 for idx, row in final_results.iterrows():
-                    # HTML Custom Card generation for smooth layout display
+            
+                    
                     html_card = f"""
                     <div class='restaurant-card'>
                         <div style='display: flex; justify-content: space-between; align-items: center;'>
@@ -261,7 +257,8 @@ if tfidf is not None:
                     """
                     st.markdown(html_card, unsafe_allow_html=True)
                     
-                    # Columns inside standard markdown layout blocks to avoid component conflicts
+                    
+                    
                     col_metrics = st.columns(len(member_orders))
                     for i, order in enumerate(member_orders):
                         indiv_cost = int(row['cost_per_person'] * order['modifier'])
