@@ -117,7 +117,7 @@ st.markdown("""
         border-top: 1px solid rgba(191, 149, 63, 0.2) !important;
     }
     </style>
-""", unsafe_allow_html=True)  # Fix applied here
+""", unsafe_allow_html=True)
 
 # ==============================================================================
 # 2. MODEL ARTIFACT LOADING
@@ -155,13 +155,13 @@ def get_item_modifier(item_str):
 # ==============================================================================
 # 4. USER INTERACTION & INTERFACE
 # ==============================================================================
-st.markdown("<h1 class='luxury-title'>E P I C U R E A N</h1>", unsafe_with_html=True)
-st.markdown("<p class='luxury-subtitle'>Dynamic Group-Order Intelligence Engine</p>", unsafe_with_html=True)
+st.markdown("<h1 class='luxury-title'>E P I C U R E A N</h1>", unsafe_allow_html=True)
+st.markdown("<p class='luxury-subtitle'>Dynamic Group-Order Intelligence Engine</p>", unsafe_allow_html=True)
 
 if tfidf is not None:
     # Sidebar or Header Setup parameters
-    st.markdown("<div class='luxury-card'>", unsafe_with_html=True)
-    st.markdown("<h3 style='font-family:Cinzel; color:#BF953F; margin-top:0;'>I. Global Experience Setup</h3>", unsafe_with_html=True)
+    st.markdown("<div class='luxury-card'>", unsafe_allow_html=True)
+    st.markdown("<h3 style='font-family:Cinzel; color:#BF953F; margin-top:0;'>I. Global Experience Setup</h3>", unsafe_allow_html=True)
     
     col_a, col_b = st.columns(2)
     with col_a:
@@ -169,17 +169,17 @@ if tfidf is not None:
     with col_b:
         num_members = st.number_input("Total Dining Members", min_value=1, max_value=20, value=3, step=1)
         
-    st.markdown("</div>", unsafe_with_html=True)
+    st.markdown("</div>", unsafe_allow_html=True)
 
     # Member-by-Member dynamic inputs
-    st.markdown("<div class='luxury-card'>", unsafe_with_html=True)
-    st.markdown("<h3 style='font-family:Cinzel; color:#BF953F; margin-top:0;'>II. Individual Curations</h3>", unsafe_with_html=True)
+    st.markdown("<div class='luxury-card'>", unsafe_allow_html=True)
+    st.markdown("<h3 style='font-family:Cinzel; color:#BF953F; margin-top:0;'>II. Individual Curations</h3>", unsafe_allow_html=True)
     
     member_orders = []
     
     # Dynamically handle matrix row grids for up to 4 per line smoothly
     for idx in range(num_members):
-        st.markdown(f"<p style='color:#BF953F; font-weight:600; margin-bottom:5px;'>👤 Member {idx+1}</p>", unsafe_with_html=True)
+        st.markdown(f"<p style='color:#BF953F; font-weight:600; margin-bottom:5px;'>👤 Member {idx+1}</p>", unsafe_allow_html=True)
         c1, c2 = st.columns(2)
         with c1:
             item = st.text_input(f"Desired Selection", key=f"item_{idx}", placeholder="e.g., Pizza, Cappuccino, Steak")
@@ -187,22 +187,22 @@ if tfidf is not None:
             style = st.text_input(f"Ambience Pref.", key=f"style_{idx}", placeholder="e.g., Fine Dining, Cafe, Casual")
         member_orders.append({'item': item, 'style': style, 'modifier': get_item_modifier(item)})
         if idx < num_members - 1:
-            st.markdown("<hr style='border-top: 1px solid rgba(255,255,255,0.05) !important;'>", unsafe_with_html=True)
+            st.markdown("<hr style='border-top: 1px solid rgba(255,255,255,0.05) !important;'>", unsafe_allow_html=True)
             
-    st.markdown("</div>", unsafe_with_html=True)
+    st.markdown("</div>", unsafe_allow_html=True)
 
     # Dynamic Budget Tier
-    st.markdown("<div class='luxury-card'>", unsafe_with_html=True)
-    st.markdown("<h3 style='font-family:Cinzel; color:#BF953F; margin-top:0;'>III. Financial Limits</h3>", unsafe_with_html=True)
+    st.markdown("<div class='luxury-card'>", unsafe_allow_html=True)
+    st.markdown("<h3 style='font-family:Cinzel; color:#BF953F; margin-top:0;'>III. Financial Limits</h3>", unsafe_allow_html=True)
     col1, col2 = st.columns(2)
     with col1:
         min_budget = st.number_input("Minimum Aggregate Bill (Rs.)", min_value=0.0, value=0.0, step=100.0)
     with col2:
         max_budget = st.number_input("Maximum Aggregate Bill (Rs.)", min_value=0.0, value=15000.0, step=500.0)
-    st.markdown("</div>", unsafe_with_html=True)
+    st.markdown("</div>", unsafe_allow_html=True)
 
     # Logic execution
-    st.markdown("<br>", unsafe_with_html=True)
+    st.markdown("<br>", unsafe_allow_html=True)
     if st.button("ORCHESTRATE RECOMMENDATIONS"):
         with st.spinner("Analyzing gastronomic vectors..."):
             
@@ -236,8 +236,8 @@ if tfidf is not None:
             filtered_df = filtered_df[filtered_df['similarity'] > 0]
             
             # Output Render Setup
-            st.markdown("<h2 style='font-family:Cinzel; text-align:center; color:#BF953F; letter-spacing: 2px;'>THE CURATED SELECTIONS</h2>", unsafe_with_html=True)
-            st.markdown("<hr style='width: 30%; margin: 0 auto 30px auto;'>", unsafe_with_html=True)
+            st.markdown("<h2 style='font-family:Cinzel; text-align:center; color:#BF953F; letter-spacing: 2px;'>THE CURATED SELECTIONS</h2>", unsafe_allow_html=True)
+            st.markdown("<hr style='width: 30%; margin: 0 auto 30px auto;'>", unsafe_allow_html=True)
             
             if filtered_df.empty:
                 st.warning("✨ No bespoke matches align cleanly with this specific group breakdown. Try expanding your luxury parameters.")
@@ -259,7 +259,7 @@ if tfidf is not None:
                         <div style='margin-top: 15px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.08);'>
                             <p style='margin-bottom:8px; font-weight:600; color:#BF953F; font-size:0.9rem; letter-spacing: 1px;'>RECEIPT ESTIMATION BREAKDOWN:</p>
                     """
-                    st.markdown(html_card, unsafe_allow_html=True)  # Fix applied here
+                    st.markdown(html_card, unsafe_allow_html=True)
                     
                     # Columns inside standard markdown layout blocks to avoid component conflicts
                     col_metrics = st.columns(len(member_orders))
@@ -277,4 +277,4 @@ if tfidf is not None:
                         </div>
                     </div>
                     """
-                    st.markdown(footer_html, unsafe_allow_html=True)  # Fix applied here
+                    st.markdown(footer_html, unsafe_allow_html=True)
