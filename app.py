@@ -206,7 +206,7 @@ if tfidf is not None:
             ]
             filtered_df = filtered_df[filtered_df['similarity'] > 0]
             
-            st.markdown("<h2 style='font-family:Cinzel; text-align:center; color:#BF953F; letter-spacing: 2px;'>THE CURATED SELECTIONS</h2>", unsafe_with_html=True)
+            st.markdown("<h2 style='font-family:Cinzel; text-align:center; color:#BF953F; letter-spacing: 2px;'>THE CURATED SELECTIONS</h2>", unsafe_allow_html=True)
             st.markdown("<hr style='width: 30%; margin: 0 auto 30px auto;'>", unsafe_allow_html=True)
             
             if filtered_df.empty:
